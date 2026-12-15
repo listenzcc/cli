@@ -3,8 +3,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "invoke.h"
+#include "invoke/invoke.h"
+#include "inspect/inspect.h"
 
+/*
+ * Main function to invoke a command with optional arguments.
+ */
 int main(int argc, char *argv[])
 {
     if (argc < 2)
@@ -14,7 +18,6 @@ int main(int argc, char *argv[])
     }
 
     const char *command = argv[1];
-    // const char *args = (argc > 2) ? argv[2] : "";
 
     char *arg_str = NULL;
     for (int i = 2; i < argc; ++i)

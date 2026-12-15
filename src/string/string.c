@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "_string.h"
+#include "string/string.h"
 
 void _trim(char *s)
 {

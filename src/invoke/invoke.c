@@ -1,11 +1,9 @@
 // file: src/invoke/invoke.c
 
 #include <stdio.h>
-#include "invoke.h"
-#include "inspect.h"
-#include "_string.h"
-
-#define MAX_COMMAND_LINE_LENGTH 1024
+#include "inspect/inspect.h"
+#include "string/string.h"
+#include "const.h"
 
 int invoke_command(const char *command, const char *args)
 {

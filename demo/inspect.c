@@ -1,9 +1,8 @@
 // file: demo/inspect.c
 
 #include <stdio.h>
-#include "inspect.h"
-
-#define PATH_BUFFER_SIZE 260
+#include "inspect/inspect.h"
+#include "const.h"
 
 int main(void)
 {
