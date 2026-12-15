@@ -1,3 +1,5 @@
+// file: demo/inspect.c
+
 #include <stdio.h>
 #include "inspect.h"
 
@@ -9,7 +11,8 @@ int main(void)
     char cwd_path[PATH_BUFFER_SIZE];
 
     if (!fetch_exe_and_cwd(exe_path, sizeof(exe_path),
-                           cwd_path, sizeof(cwd_path))) {
+                           cwd_path, sizeof(cwd_path)))
+    {
         fprintf(stderr, "Failed to get executable path or working directory.\n");
         return 1;
     }
