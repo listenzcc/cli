@@ -3,26 +3,21 @@
 #include <stdio.h>
 #include <windows.h>
 #include "inspect/inspect.h"
+#include "invoke/invoke.h"
 #include "string/string.h"
 #include "const.h"
 
-int invoke_command(const char *command, const char *args, const char *cd)
+int win_execute_cmdline(const char *cmdline)
 {
-    printf("Invoking command:[%s] with arguments:[%s] on [%s]\n", command, args, cd);
-
-    char cmdline[MAX_COMMAND_LINE_LENGTH];
-    snprintf(cmdline, sizeof(cmdline), "cmd.exe /c cd /d \"%s\" && cd && %s %s", cd, command, args);
-    _trim(cmdline);
-
-    printf("Executing command:[%s]\n", cmdline);
-
     STARTUPINFOA si;
     PROCESS_INFORMATION pi;
     ZeroMemory(&si, sizeof(si));
     si.cb = sizeof(si);
     ZeroMemory(&pi, sizeof(pi));
 
-    if (!CreateProcessA(NULL, cmdline, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi))
+    const BOOL inherit_handles = TRUE; // Set to TRUE if you want the child process to inherit handles from the parent process.
+
+    if (!CreateProcessA(NULL, (LPSTR)cmdline, NULL, NULL, inherit_handles, 0, NULL, NULL, &si, &pi))
     {
         char msg[512];
         snprintf(msg, sizeof(msg), "启动 cmd 失败，错误码 %lu", GetLastError());
@@ -30,8 +25,15 @@ int invoke_command(const char *command, const char *args, const char *cd)
         return 1;
     }
 
+    // Wait for the command to finish executing
+    WaitForSingleObject(pi.hProcess, INFINITE);
     CloseHandle(pi.hProcess);
     CloseHandle(pi.hThread);
-
     return 0;
+}
+
+void win_mk_cmdline(char *cmdline, size_t cmdline_size, const char *command, const char *args, const char *cd)
+{
+    snprintf(cmdline, cmdline_size, "cmd.exe /c cd /d \"%s\" && cd && echo %s %s && %s %s", cd, command, args, command, args);
+    _trim(cmdline);
 }

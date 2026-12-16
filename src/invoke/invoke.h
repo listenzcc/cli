@@ -2,11 +2,15 @@
 #define INVOKE_H
 
 /*
- * Invoke a command with the given arguments and cd.
- * 1. CD to cd
- * 2. Execute command with args
+ * Execute a command line in the Windows environment.
  * Returns 0 on success, 1 on failure.
  */
-int invoke_command(const char *command, const char *args, const char *cd);
+int win_execute_cmdline(const char *cmdline);
+
+/*
+ * Create a Windows command line for executing a command in the specified directory.
+ * Returns 0 on success, 1 on failure.
+ */
+void win_mk_cmdline(char *cmdline, size_t cmdline_size, const char *command, const char *args, const char *cd);
 
 #endif // INVOKE_H
