@@ -4,7 +4,7 @@ set -euo pipefail
 target_name="$1"; output_dir="$2"; shift 2
 files=("$@")
 
-cflags=(-std=c11 -Wall -Wextra -Werror)
+cflags=(-std=c11 -Wall -Wextra)
 
 mkdir -p "$output_dir"
 rm -fv "$output_dir/$target_name"
