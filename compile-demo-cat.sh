@@ -14,6 +14,7 @@ args=(
     src/invoke/invoke.c
     src/inspect/inspect.c
     src/string/string.c
+    src/path/path.c
 )
 
 ./build.sh ${args[@]}

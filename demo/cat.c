@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "inspect/inspect.h"
 #include "string/string.h"
+#include "path/path.h"
 #include "const.h"
 
 static char *decode_data(const unsigned char *data, size_t size)
@@ -111,6 +112,9 @@ static int read_file(const char *path)
     }
     size_t bytes_read = fread(data, 1, (size_t)file_size, fp);
     fclose(fp);
+
+    printf(" * bytes [%d]\n", (int)bytes_read);
+
     if (bytes_read != (size_t)file_size)
     {
         free(data);
@@ -120,7 +124,10 @@ static int read_file(const char *path)
     char *contents = decode_data(data, bytes_read);
     free(data);
     if (!contents)
+    {
+        printf(" * Not any contents.");
         return -1;
+    }
 
     char *line = contents;
     printf("\n");
@@ -139,22 +146,6 @@ static int read_file(const char *path)
     printf(" * Read [%d] chars.\n", i);
     printf(" * Read [%d] lines.\n", j);
 
-    // while (*line)
-    // {
-    //     fprintf(stdout, line);
-    //     char *end = line;
-    //     while (*end && *end != '\r' && *end != '\n')
-    //         end++;
-    //     if (*end)
-    //     {
-    //         *end++ = '\0';
-    //         while (*end == '\r' || *end == '\n')
-    //             end++;
-    //     }
-
-    //     line = end;
-    // }
-
     free(contents);
     return 0;
 }
@@ -171,13 +162,19 @@ int main(int argc, char *argv[])
     }
 
     char exe_path[PATH_BUFFER_SIZE] = {0},
-         cwd_path[PATH_BUFFER_SIZE] = {0},
-         filepath[PATH_BUFFER_SIZE] = {0};
+         cwd_path[PATH_BUFFER_SIZE] = {0};
+    //  filepath[PATH_BUFFER_SIZE] = {0};
 
     fetch_exe_and_cwd(exe_path, sizeof(exe_path), cwd_path, sizeof(cwd_path));
     printf(" * Inspect cwd_path: %s, exe_path: %s\n", cwd_path, exe_path);
 
-    snprintf(filepath, sizeof(filepath), "%s\\%s", cwd_path, argv[1]);
+    char *filepath = NULL;
+
+    if (path_is_full_path(argv[1]))
+        filepath = path_join(argv[1], NULL);
+    else
+        filepath = path_join(cwd_path, argv[1], NULL);
+
     printf(" * Reading [%s]\n", filepath);
     read_file(filepath);
 
