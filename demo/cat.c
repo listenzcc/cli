@@ -176,7 +176,5 @@ int main(int argc, char *argv[])
         filepath = path_join(cwd_path, argv[1], NULL);
 
     printf(" * Reading [%s]\n", filepath);
-    read_file(filepath);
-
-    return 0;
+    return read_file(filepath);
 }
